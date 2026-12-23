@@ -3,7 +3,8 @@
 Skill Video Assessment checks a video of a clinical skill against its checklist. A language model turns the checklist
 into a rubric, vision and speech models describe what happens in the video, and plain code turns those descriptions
 into a result for every checklist item. The details of each module are in [`ai/README.md`](../ai/README.md); this page
-is the overview.
+is the overview. The README's [How the AI pipeline works](../README.md#how-the-ai-pipeline-works) goes through the
+pipeline stage by stage, with the numbers from the sample video.
 
 ## The parts
 
