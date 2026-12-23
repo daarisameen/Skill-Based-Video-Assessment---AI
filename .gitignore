@@ -1,0 +1,36 @@
+# Runtime data: recordings, AI outputs and the SQLite database
+/data/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.local.json
+appsettings.*.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Node
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
