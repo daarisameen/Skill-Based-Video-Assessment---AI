@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * The shared Button and ToggleButtonGroup colour some states with these variables. One fixed theme: keep them in step
+ * with PRIMARY and SECONDARY in tailwind.config.js.
+ */
+:root {
+  --primary: #0f766e;
+  --primary-20: rgba(15, 118, 110, 0.2);
+  --secondary: #4f46e5;
+  --gradient-from: #0f766e;
+  --gradient-to: #4f46e5;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
