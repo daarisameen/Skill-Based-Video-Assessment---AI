@@ -250,7 +250,7 @@ const NewCheckPage: React.FC = () => {
                 {reading && <Working>The AI is reading the checklist. This usually takes about a minute.</Working>}
                 {readError && <Notice tone="warn">{readError}</Notice>}
                 {upload && upload.skills.length === 0 && <Notice tone="warn">No checklist was found in this file.</Notice>}
-                {upload && upload.skills.length > 0 && (
+                {upload && upload.skills.length > 0 && (upload.skills.length > 1 || upload.reused || (upload.warnings ?? []).length > 0) && (
                   <div className="space-y-3 rounded-lg border border-gray-200 p-3">
                     {upload.skills.length > 1 && (
                       <RadioButton
