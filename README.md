@@ -18,6 +18,8 @@ Gemini API by default, or Vertex AI, a self-hosted vision model or local Whisper
 **Walkthrough with screenshots:** [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) · **How it works:**
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
+![A finished check: the counts, the missed critical item, the video, and each checklist item with its evidence](docs/walkthrough/07-results-summary.png)
+
 ## Set up
 
 You need:
@@ -27,7 +29,7 @@ You need:
 | [uv](https://docs.astral.sh/uv/) | Installs Python 3.12 and the AI service's packages | `brew install uv` |
 | [Node.js](https://nodejs.org) 20 or newer | Builds and serves the web app | `brew install node` |
 | [ffmpeg](https://ffmpeg.org) (with ffprobe) | Reads and converts videos | `brew install ffmpeg` |
-| A Gemini API key | Reads checklists and analyses videos | Free at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| Your own Gemini API key | Reads checklists and analyses videos | Free at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
 
 Then:
 
@@ -37,8 +39,34 @@ cd skill-video-assessment
 scripts/setup.sh      # checks the tools, installs ai/ and web/, creates .env
 ```
 
-Open `.env` and put your key after `GOOGLE_API_KEY=`. The file is gitignored. The service reads it again when it
-changes, so you don't need to restart anything.
+### Add your own Gemini API key
+
+The repository doesn't include a key. Everyone who runs it uses their own.
+
+1. Open [aistudio.google.com/apikey](https://aistudio.google.com/apikey), sign in with a Google account and create an
+   API key. Copy it.
+2. Open `.env` in the repository root. `scripts/setup.sh` created it; if it is missing, run `cp .env.example .env`.
+3. Put your key after `GOOGLE_API_KEY=`, on one line, with no quotes or spaces:
+
+   ```bash
+   GOOGLE_API_KEY=paste-your-key-here
+   ```
+
+4. Save the file. The service reads `.env` again when it changes, so you don't need to restart anything. Once the app
+   is running (next section), the header shows **AI ready**. You can also check it from the terminal:
+   `curl -s http://127.0.0.1:8180/health` shows `"ready":true`.
+
+Keep the key to yourself:
+
+- `.env` is gitignored, so `git` won't commit it. Never put the key in any other file in the repository.
+- The key is sent only to Google's Gemini API.
+- Every check uses your key's quota. A free key has rate limits, and a key with billing turned on is charged for what
+  it uses.
+
+To use a key without writing it to a file, set it for one run: `GOOGLE_API_KEY=your-key scripts/dev.sh`. A variable set
+like this takes priority over `.env`.
+
+To use Vertex AI or a self-hosted model instead of the Gemini API, see [Configure](#configure).
 
 ## Run
 
@@ -131,7 +159,8 @@ cd web && npm run typecheck && npm run lint && npm run build
 - **Privacy.** Videos, transcripts and results stay in `data/`. To analyse a video, its frames, its audio and the
   checklist are sent to the model provider you configure. Faces are not blurred.
 - **AI results are a guide, not a grade.** Each item points at the moments in the video it is based on, so you can check
-  them. "Unsure" marks the ones most worth checking.
+  them. "Unsure" marks the ones most worth checking. Two checks of the same video can differ, mostly on items that are
+  hard to see: the [walkthrough](docs/WALKTHROUGH.md#the-two-checks-did-not-agree) shows an example.
 - **Time and cost.** Each video takes several model calls per checklist step, and one video is processed at a time. A
   free Gemini key has rate limits, so long videos can take a while.
 - The bundled rubrics (WHO hand hygiene, adult basic life support) are drafts for someone qualified to confirm.
