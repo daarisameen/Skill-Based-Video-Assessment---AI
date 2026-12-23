@@ -1,0 +1,144 @@
+{
+  "capture": {
+    "instructions": [
+      "Mount the phone overhead, looking straight down at the sink or the hand-rub area, in landscape.",
+      "Keep both hands and wrists in the frame for the whole wash; only your hands should be visible."
+    ],
+    "maxDurationS": 180,
+    "minDurationS": 15,
+    "minFps": 15,
+    "minWidthPx": 640,
+    "requiresMat": false,
+    "view": "overhead"
+  },
+  "competencyCodes": [],
+  "criteria": [
+    {
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see your palms. Keep both hands in the frame.",
+        "notPerformed": "Start by rubbing your palms together.",
+        "performed": "You rubbed palm to palm."
+      },
+      "key": "palm_to_palm_done",
+      "stepKey": "palm_to_palm",
+      "title": "Rubs palm to palm",
+      "visual": {
+        "performedWhen": "Both palms are in contact and move against each other for several strokes.",
+        "question": "Are the palms rubbed against each other?"
+      }
+    },
+    {
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see the backs of your hands.",
+        "notPerformed": "Rub each palm over the back of the other hand, fingers interlaced, then swap.",
+        "performed": "You cleaned the backs of both hands."
+      },
+      "key": "palm_over_dorsum_done",
+      "stepKey": "palm_over_dorsum",
+      "title": "Rubs each palm over the back of the other hand",
+      "visual": {
+        "performedWhen": "A palm moves over the back of the other hand with interlaced fingers, and the hands swap.",
+        "question": "Does each palm rub over the back of the other hand with the fingers interlaced?"
+      }
+    },
+    {
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see between your fingers.",
+        "notPerformed": "Interlace your fingers palm to palm to clean between them.",
+        "performed": "You cleaned between your fingers."
+      },
+      "key": "fingers_interlaced_done",
+      "stepKey": "fingers_interlaced",
+      "title": "Rubs palm to palm with fingers interlaced",
+      "visual": {
+        "performedWhen": "The palms face each other with the fingers interlaced and slide back and forth.",
+        "question": "Do the palms rub together with the fingers interlaced?"
+      }
+    },
+    {
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see the backs of your fingers.",
+        "notPerformed": "Rub the backs of your fingers against the opposite palm, fingers interlocked.",
+        "performed": "You cleaned the backs of your fingers."
+      },
+      "key": "backs_of_fingers_done",
+      "stepKey": "backs_of_fingers",
+      "title": "Rubs the backs of the fingers",
+      "visual": {
+        "performedWhen": "The fingers are interlocked and their backs move against the opposite palm.",
+        "question": "Are the backs of the fingers rubbed against the opposite palm?"
+      }
+    },
+    {
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see your thumbs.",
+        "notPerformed": "Clasp each thumb in the other palm and rub it in circles.",
+        "performed": "You cleaned both thumbs."
+      },
+      "key": "thumbs_done",
+      "stepKey": "thumbs",
+      "title": "Rubs both thumbs",
+      "visual": {
+        "performedWhen": "A thumb is clasped in the opposite palm and rotated, for each thumb.",
+        "question": "Is each thumb clasped in the other palm and rubbed in a rotating movement?"
+      }
+    },
+    {
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see your fingertips.",
+        "notPerformed": "Rub your fingertips in circles in the other palm, for both hands.",
+        "performed": "You cleaned your fingertips."
+      },
+      "key": "fingertips_done",
+      "stepKey": "fingertips",
+      "title": "Rubs the fingertips in the palms",
+      "visual": {
+        "performedWhen": "The clasped fingertips of one hand rotate in the other palm, then the hands swap.",
+        "question": "Are the fingertips of each hand rubbed in circles in the other palm?"
+      }
+    }
+  ],
+  "notes": "DRAFT, also used for the smoke test on the public PSKUS hand-washing dataset (step keys follow its movement codes 1-6). Confirm the steps, any critical flags and the feedback lines before relying on the results.",
+  "schemaVersion": 1,
+  "skillKey": "hand-hygiene-who",
+  "steps": [
+    {
+      "description": "The palms are rubbed against each other.",
+      "key": "palm_to_palm",
+      "title": "Palm to palm"
+    },
+    {
+      "description": "One palm rubs over the back of the other hand with the fingers interlaced, then the hands swap.",
+      "key": "palm_over_dorsum",
+      "title": "Palm over the back of the other hand"
+    },
+    {
+      "description": "The palms face each other with the fingers interlaced and slide back and forth.",
+      "key": "fingers_interlaced",
+      "title": "Palm to palm with fingers interlaced"
+    },
+    {
+      "description": "The backs of the fingers rub against the opposite palm with the fingers interlocked.",
+      "key": "backs_of_fingers",
+      "title": "Backs of the fingers"
+    },
+    {
+      "description": "Each thumb is clasped in the other palm and rubbed with a rotating movement.",
+      "key": "thumbs",
+      "title": "Thumbs"
+    },
+    {
+      "description": "The fingertips of one hand rub in circles in the palm of the other hand, then the hands swap.",
+      "key": "fingertips",
+      "title": "Fingertips"
+    }
+  ],
+  "title": "Hand hygiene with the WHO six-step technique",
+  "version": 1
+}

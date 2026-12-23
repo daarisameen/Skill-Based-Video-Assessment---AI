@@ -1,0 +1,115 @@
+[project]
+name = "skillvideo-ai"
+version = "0.1.0"
+description = "Checks a video of a clinical skill against its checklist with AI: the pipeline, the app API and the skillvideo command."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "python-multipart>=0.0.18",
+    "loguru>=0.7",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "opencv-python-headless>=4.10",
+    "google-genai>=1.45",
+    "pypdf>=5.0",
+    "pypdfium2>=4.30",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+# Azure Blob Storage for the raw pipeline API (STORAGE_BACKEND=azure).
+azure = ["azure-storage-blob>=12.20"]
+# selfhosted:<model>: an OpenAI-compatible endpoint (vLLM and similar).
+selfhosted = ["openai>=1.50"]
+# whisper:<size>: local speech-to-text.
+whisper = ["openai-whisper>=20240930"]
+# The optional hands-in-frame check (CLINICAL_SKILLS_HAND_MODEL_PATH).
+hands = ["mediapipe>=0.10.14"]
+
+[project.scripts]
+skillvideo = "skillvideo_ai.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skillvideo_ai"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "C90",      # McCabe complexity
+    "CPY",      # Missing copyright
+    "COM812",   # Messes with the formatter
+    "ERA",      # Eradicate commented-out code
+    "FIX002",   # Line contains TODO
+    "ISC001",   # Messes with the formatter
+    "PERF203",  # Rarely useful
+    "PLR09",    # Too many something (arg, statements, etc)
+    "RUF012",   # Pydantic models detection
+    "TD002",    # Missing author in TODO
+    "TD003",    # Missing issue link in TODO
+    "TRY301",   # Abstract `raise` to inner function
+    "ANN",      # Type annotations
+    "BLE001",   # Broad except
+    "TRY400",   # error instead of exception in except
+    "TC001",    # Type checking imports
+    "TC002",    # Type checking imports
+    "D104",     # Missing docstring in public package
+    "D106",     # Missing docstring in public nested class
+    "D101",     # Missing docstring in public class
+    "D103",     # Missing docstring in public function
+    "D107",     # Missing docstring in __init__
+    "D212",     # Multi-line docstring summary should start at the first line
+    "N815",     # Variable in class scope should not be mixedCase
+    "FA100",    # Missing `from __future__ import annotations`
+    "W293",     # Blank line contains whitespace
+    "W291",     # Trailing whitespace
+    "T201",     # Print found
+    # Rules newer ruff versions or the Python 3.11 target add, kept off so the ported pipeline code stays as it was:
+    "PLC0415",  # Imports inside functions: optional extras (whisper, mediapipe, azure) and the command line load them when used
+    "UP042",    # (str, Enum) instead of StrEnum: StrEnum would change how values print in prompts and results
+    "B905",     # zip() without strict=: the pipeline relies on the shorter length in places
+    "RUF007",   # zip() over successive pairs instead of itertools.pairwise()
+    "ASYNC240", # Small file reads with pathlib inside async functions
+    "FURB162",  # Explicit UTC replacement when parsing stored times
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "D1",       # Missing docstrings in tests
+    "PLR2004",  # Magic numbers in tests
+    "S101",     # Use of assert in tests
+    "SLF001",   # Private member access in tests
+]
+
+[tool.ruff.lint.flake8-builtins]
+builtins-allowed-modules = ["io", "logging", "socket"]

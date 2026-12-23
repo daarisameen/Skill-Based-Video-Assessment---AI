@@ -1,0 +1,348 @@
+{
+  "capture": {
+    "instructions": [
+      "Mount the phone side-on at chest height, about 1.5 m from the mannequin, in landscape.",
+      "Keep the mannequin's whole chest and both of your hands in the frame for the entire attempt.",
+      "Clip the microphone to your collar before you start."
+    ],
+    "maxDurationS": 420.0,
+    "minDurationS": 30.0,
+    "minFps": 15.0,
+    "minWidthPx": 640,
+    "requiresMat": false,
+    "view": "side_chest_height"
+  },
+  "competencyCodes": [],
+  "criteria": [
+    {
+      "combine": "any",
+      "critical": false,
+      "evidence": "both",
+      "feedback": {
+        "notAssessable": "We could not confirm a scene-safety check. Look around and say that the scene is safe.",
+        "notPerformed": "Check that the scene is safe before you approach the casualty.",
+        "performed": "You checked that the scene was safe before approaching."
+      },
+      "key": "scene_checked",
+      "spoken": {
+        "description": "States that the scene is safe.",
+        "phrases": [
+          "scene is safe",
+          "area is safe",
+          "safe to approach",
+          "surroundings are safe",
+          "it is safe"
+        ]
+      },
+      "stepKey": "scene_safety",
+      "title": "Checks the scene is safe",
+      "visual": {
+        "performedWhen": "The learner visibly scans the area before approaching or touching the mannequin.",
+        "question": "Does the learner look around the surroundings before touching the mannequin?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "both",
+      "feedback": {
+        "notAssessable": "We could not see and hear the full response check. Keep the shoulders in view and speak clearly.",
+        "notPerformed": "Check for a response first: tap both shoulders firmly and speak loudly to the casualty.",
+        "performed": "You checked for a response by tapping both shoulders and speaking loudly."
+      },
+      "key": "response_check",
+      "spoken": {
+        "description": "Speaks loudly to the casualty.",
+        "phrases": [
+          "are you alright",
+          "are you all right",
+          "are you okay",
+          "are you ok",
+          "can you hear me",
+          "open your eyes",
+          "hello sir",
+          "hello madam",
+          "hello"
+        ]
+      },
+      "stepKey": "responsiveness",
+      "title": "Taps both shoulders and shouts to check for a response",
+      "visual": {
+        "performedWhen": "The learner's hands make contact with both shoulders in a tapping or shaking motion.",
+        "question": "Does the learner tap or shake both of the mannequin's shoulders?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "heard",
+      "feedback": {
+        "notAssessable": "We could not hear a call for help. Speak clearly towards the microphone.",
+        "notPerformed": "Call for help and ask for an AED as soon as the casualty does not respond.",
+        "performed": "You called for help and an AED."
+      },
+      "key": "help_called",
+      "spoken": {
+        "description": "Calls for help, an ambulance or an AED.",
+        "phrases": [
+          "help",
+          "call 108",
+          "call 112",
+          "call an ambulance",
+          "ambulance",
+          "get the aed",
+          "aed",
+          "defibrillator",
+          "code blue"
+        ]
+      },
+      "stepKey": "call_for_help",
+      "title": "Calls for help and an AED"
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see the breathing check. Keep your head and the mannequin's chest in the frame.",
+        "notPerformed": "Check for normal breathing before you start compressions.",
+        "performed": "You checked for normal breathing."
+      },
+      "key": "breathing_checked",
+      "stepKey": "breathing_check",
+      "title": "Checks for normal breathing",
+      "visual": {
+        "performedWhen": "The learner's head turns towards the chest, or the airway is opened, for a visible pause before compressions start.",
+        "question": "Does the learner look at the mannequin's chest to check for breathing?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": false,
+      "evidence": "measured",
+      "feedback": {
+        "notAssessable": "We could not time the breathing check.",
+        "notPerformed": "Keep the breathing check under 10 seconds so compressions are not delayed.",
+        "performed": "Your breathing check took no more than 10 seconds."
+      },
+      "key": "breathing_check_time",
+      "measure": {
+        "max": 10.0,
+        "signal": "step_duration"
+      },
+      "stepKey": "breathing_check",
+      "title": "Breathing check takes no more than 10 seconds"
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see your hand position. Keep both hands and the chest in the frame.",
+        "notPerformed": "Place the heel of your hand on the centre of the chest, on the lower half of the breastbone, with your other hand on top.",
+        "performed": "Your hands were in the right place, on the centre of the chest."
+      },
+      "key": "hand_position",
+      "stepKey": "compressions",
+      "title": "Hands on the centre of the chest, lower half of the sternum",
+      "visual": {
+        "performedWhen": "Both hands are stacked on the centre of the chest for the compressions, not on the abdomen, the ribs or the neck.",
+        "question": "Are the heels of the learner's hands on the centre of the chest, on the lower half of the breastbone, one hand on top of the other?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": false,
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see your arm position. Make sure your arms and shoulders are in the frame.",
+        "notPerformed": "Lock your elbows and bring your shoulders directly over your hands so you push straight down.",
+        "performed": "You kept your arms straight with your shoulders over your hands."
+      },
+      "key": "arm_position",
+      "stepKey": "compressions",
+      "title": "Arms straight, shoulders over the hands",
+      "visual": {
+        "performedWhen": "The elbows stay locked and the shoulders are vertically above the hands for most compressions.",
+        "question": "Are the learner's arms straight with the shoulders directly above the hands during compressions?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "measured",
+      "feedback": {
+        "notAssessable": "We could not measure your compression rate. Keep the side view fixed and your arms in the frame.",
+        "notPerformed": "Aim for 100 to 120 compressions per minute; a metronome or a song at that tempo helps.",
+        "performed": "Your compression rate stayed between 100 and 120 per minute."
+      },
+      "key": "compression_rate",
+      "measure": {
+        "max": 120.0,
+        "min": 100.0,
+        "minShare": 0.7,
+        "signal": "compression_rate"
+      },
+      "stepKey": "compressions",
+      "title": "Compression rate 100 to 120 per minute"
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "measured",
+      "feedback": {
+        "notAssessable": "Compression depth needs the mannequin's sensor data; your faculty will judge depth.",
+        "notPerformed": "Push 5 to 6 cm deep with each compression.",
+        "performed": "Your compressions reached 5 to 6 cm deep."
+      },
+      "key": "compression_depth",
+      "measure": {
+        "max": 60.0,
+        "min": 50.0,
+        "minShare": 0.7,
+        "signal": "compression_depth"
+      },
+      "stepKey": "compressions",
+      "title": "Compression depth 5 to 6 cm"
+    },
+    {
+      "combine": "all",
+      "critical": false,
+      "evidence": "measured",
+      "feedback": {
+        "notAssessable": "Chest recoil needs the mannequin's sensor data; your faculty will judge it.",
+        "notPerformed": "Let the chest come all the way back up after each compression; do not lean on it.",
+        "performed": "You let the chest recoil fully after each compression."
+      },
+      "key": "chest_recoil",
+      "measure": {
+        "minShare": 0.8,
+        "signal": "compression_recoil"
+      },
+      "stepKey": "compressions",
+      "title": "Allows full chest recoil"
+    },
+    {
+      "combine": "all",
+      "critical": false,
+      "evidence": "measured",
+      "feedback": {
+        "notAssessable": "We could not measure pauses in your compressions.",
+        "notPerformed": "Keep every pause in compressions under 10 seconds, including for breaths and the AED.",
+        "performed": "You kept pauses in compressions under 10 seconds."
+      },
+      "key": "minimal_interruptions",
+      "measure": {
+        "max": 10.0,
+        "signal": "compression_pause"
+      },
+      "stepKey": "compressions",
+      "title": "Pauses in compressions under 10 seconds"
+    },
+    {
+      "combine": "all",
+      "critical": false,
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see the rescue breaths. Keep the head and chest of the mannequin in the frame.",
+        "notPerformed": "After 30 compressions, open the airway and give two breaths, watching for the chest to rise.",
+        "performed": "You gave rescue breaths with the airway open."
+      },
+      "key": "rescue_breaths_given",
+      "stepKey": "rescue_breaths",
+      "title": "Gives two rescue breaths after 30 compressions",
+      "visual": {
+        "performedWhen": "Head tilt and chin lift, then two breaths with visible chest rise, before compressions resume.",
+        "question": "After a set of compressions, does the learner open the airway and give two breaths with the chest visibly rising?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "seen",
+      "feedback": {
+        "notAssessable": "We could not see the AED pads being placed. Keep the AED and the chest in the frame.",
+        "notPerformed": "Switch on the AED first, then place one pad below the right collarbone and the other on the left side below the armpit.",
+        "performed": "You switched on the AED and placed the pads correctly."
+      },
+      "key": "aed_pads_placed",
+      "stepKey": "aed",
+      "title": "Switches on the AED and places the pads correctly",
+      "visual": {
+        "performedWhen": "The AED is switched on and both pads are placed on the bare chest in those positions.",
+        "question": "Does the learner switch on the AED and attach one pad below the right collarbone and the other on the left side of the chest below the armpit?"
+      }
+    },
+    {
+      "combine": "all",
+      "critical": true,
+      "evidence": "both",
+      "feedback": {
+        "notAssessable": "We could not confirm that everyone stayed clear. Speak clearly and keep your hands in view.",
+        "notPerformed": "Say \"stand clear\" and make sure nobody touches the casualty while the AED analyses or shocks.",
+        "performed": "You kept everyone clear during analysis and the shock."
+      },
+      "key": "aed_stand_clear",
+      "spoken": {
+        "description": "Tells everyone to stand clear.",
+        "phrases": [
+          "stand clear",
+          "everyone clear",
+          "all clear",
+          "stay clear",
+          "clear",
+          "don't touch",
+          "do not touch"
+        ]
+      },
+      "stepKey": "aed",
+      "title": "Keeps everyone clear during analysis and shock",
+      "visual": {
+        "performedWhen": "The learner's hands are off the mannequin from the start of analysis until the shock is delivered.",
+        "question": "Does nobody touch the mannequin while the AED analyses and delivers a shock?"
+      }
+    }
+  ],
+  "notes": "DRAFT: criteria, critical flags, thresholds and feedback lines follow common adult BLS teaching. Confirm them against the checklist your course uses before relying on the results.",
+  "schemaVersion": 1,
+  "skillKey": "bls-adult-mannequin",
+  "steps": [
+    {
+      "description": "The learner looks around the scene, or states that it is safe, before approaching the mannequin.",
+      "key": "scene_safety",
+      "title": "Scene safety"
+    },
+    {
+      "description": "The learner kneels by the mannequin, taps or shakes both shoulders and speaks loudly to it.",
+      "key": "responsiveness",
+      "title": "Response check"
+    },
+    {
+      "description": "The learner calls out for help, an ambulance or an AED, or mimes phoning.",
+      "key": "call_for_help",
+      "title": "Call for help"
+    },
+    {
+      "description": "The learner looks at the mannequin's chest, often with the head tilted and chin lifted, to check for normal breathing.",
+      "key": "breathing_check",
+      "title": "Breathing check"
+    },
+    {
+      "description": "The learner kneels beside the chest, places both hands on the centre of the chest and pushes down repeatedly.",
+      "key": "compressions",
+      "title": "Chest compressions"
+    },
+    {
+      "description": "After compressions the learner opens the airway and gives breaths into the mannequin's mouth or through a mask.",
+      "key": "rescue_breaths",
+      "title": "Rescue breaths"
+    },
+    {
+      "description": "The learner switches on the AED, attaches the pads to the bare chest and follows its prompts, keeping everyone clear for analysis and shock.",
+      "key": "aed",
+      "title": "AED use"
+    }
+  ],
+  "title": "Adult basic life support on a mannequin",
+  "version": 1
+}
