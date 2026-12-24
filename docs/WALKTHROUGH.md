@@ -21,7 +21,7 @@ rate limits.
 Clone the repository and run the setup script:
 
 ```bash
-git clone https://github.com/daarisameen/skill-video-assessment.git
+git clone https://github.com/daarisameen/Skill-Based-Video-Assessment---AI.git skill-video-assessment
 cd skill-video-assessment
 scripts/setup.sh
 ```

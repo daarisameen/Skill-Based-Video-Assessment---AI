@@ -34,7 +34,7 @@ You need:
 Then:
 
 ```bash
-git clone https://github.com/daarisameen/skill-video-assessment.git
+git clone https://github.com/daarisameen/Skill-Based-Video-Assessment---AI.git skill-video-assessment
 cd skill-video-assessment
 scripts/setup.sh      # checks the tools, installs ai/ and web/, creates .env
 ```

@@ -8,13 +8,13 @@ Get going (macOS)
 
 ```
 brew install uv node ffmpeg
-git clone https://github.com/daarisameen/skill-video-assessment.git
+git clone https://github.com/daarisameen/Skill-Based-Video-Assessment---AI.git skill-video-assessment
 cd skill-video-assessment
 scripts/setup.sh    # then put your own Gemini key in .env
 scripts/dev.sh      # open http://localhost:5180
 ```
 
-![A finished check: 10 performed, 6 not performed, 0 not assessable, 4 AI unsure, 1 critical item missed, with the video on the left and the checklist items on the right](img/07-results-summary.png)
+![A finished check: 10 performed, 6 not performed, 0 not assessable, 4 AI unsure, 1 critical item missed, with the video on the left and the checklist items on the right](docs/walkthrough/07-results-summary.png)
 
 [Set up](#setup) [Start](#start) [Sample](#sample) [Check a video](#check) [Read the result](#result) [Skills](#skills) [Command line](#cli) [API](#api) [Problems](#problems) [Files](#files)
 
@@ -25,7 +25,7 @@ You need macOS or Linux with uv, Node.js 20 or newer and ffmpeg. Setup takes one
 Terminal
 
 ```
-git clone https://github.com/daarisameen/skill-video-assessment.git
+git clone https://github.com/daarisameen/Skill-Based-Video-Assessment---AI.git skill-video-assessment
 cd skill-video-assessment
 scripts/setup.sh
 ```
@@ -59,7 +59,7 @@ scripts/dev.sh     # AI service on http://127.0.0.1:8180, web app on http://loca
 
 Open [localhost:5180](http://localhost:5180). The header shows **AI ready** when the key works. If it shows **AI not ready**, a banner says what is missing, usually the key or ffmpeg: fix it and press **Check again**, with no restart.
 
-![The home page, with AI ready in the header, no checks yet and a Check a video button](img/01-home.png)
+![The home page, with AI ready in the header, no checks yet and a Check a video button](docs/walkthrough/01-home.png)
 
 Ctrl+C stops both. `scripts/start.sh` runs one process instead: it builds the web app, then the AI service serves the app and the API on `127.0.0.1:8180`.
 
@@ -83,11 +83,11 @@ Press **Check a video**. Under **1 The checklist**, keep **Upload a checklist**,
 
 **Saved skill** uses a checklist you uploaded before, and **Template** uses a bundled rubric (WHO hand hygiene or adult basic life support): both skip the reading. **Add context files** is optional: files such as a session plan help the AI understand the checklist, but the items always come from the checklist itself.
 
-![The Check a video page before anything is chosen](img/02-new-check.png)
+![The Check a video page before anything is chosen](docs/walkthrough/02-new-check.png)
 
 Nothing chosen yet.
 
-![The AI reading the checklist, with a spinner](img/03-reading-checklist.png)
+![The AI reading the checklist, with a spinner](docs/walkthrough/03-reading-checklist.png)
 
 The AI reads the checklist. For the sample it took about 35 seconds.
 
@@ -95,7 +95,7 @@ The AI reads the checklist. For the sample it took about 35 seconds.
 
 The checklist has 17 lines, and the AI made 16 items to check: 12 to do, 2 to say, and 2 to do and explain. It set the 17th line aside, "Records the date, site and cannula size", because a video cannot show it. **Show the items** lists them.
 
-![The 16 items read from the checklist in five groups, with icons for do, say, and do and explain, and two items marked Critical](img/04-checklist-read.png)
+![The 16 items read from the checklist in five groups, with icons for do, say, and do and explain, and two items marked Critical](docs/walkthrough/04-checklist-read.png)
 
 | Icon | Kind | What counts |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ The checklist has 17 lines, and the AI made 16 items to check: 12 to do, 2 to sa
 
 Under **2 The video**, press **Choose video**, or drop the file on the box, and pick `data/samples/iv-cannulation-demo.mp4`. It plays in the page, so you can make sure it is the right one. **Camera setup tips** explains how to film a skill so that the AI can see it. Then press **Check the video**.
 
-![Both files chosen: the checklist with its 16 items and the video with a preview, and the Check the video button](img/05-video-chosen.png)
+![Both files chosen: the checklist with its 16 items and the video with a preview, and the Check the video button](docs/walkthrough/05-video-chosen.png)
 
 Taken on a second upload of the same checklist, so it says the checklist was not read again: a file is read only once.
 
@@ -117,7 +117,7 @@ Taken on a second upload of the same checklist, so it says the checklist was not
 
 The video uploads, then the run page shows each stage as it goes. You can leave the page: the result will be waiting under **Recent checks** on the home page. **Stop** cancels the check.
 
-![The run page while the video is being checked: Checking video, Preparing the recording](img/06-processing.png)
+![The run page while the video is being checked: Checking video, Preparing the recording](docs/walkthrough/06-processing.png)
 
 **Where the time went** in the command-line check of the sample (2 min 27 s in all; the web app's took about 2¼ minutes):
 
@@ -145,17 +145,17 @@ The picture at the top of this page is the finished check. The counts across its
 
 ### A critical item that was explained, not done
 
-![Item 13, Puts the needle straight into the sharps bin: Critical, Do it, Explained, not done, with Heard and Seen evidence times and the evidence check](img/08-critical-item.png)
+![Item 13, Puts the needle straight into the sharps bin: Critical, Do it, Explained, not done, with Heard and Seen evidence times and the evidence check](docs/walkthrough/08-critical-item.png)
 
 - **Heard.** At 1:53–2:04 the AI heard the instructor say "You're going to pull your needle out and throw it in the sharps".
 - **Seen.** All three of the AI's looks at that step found it not done. What it saw at 2:11–2:25 was the needle laid down on the absorbent pad, not put in the sharps bin.
 - **Result.** Explaining an action never counts as doing it, so the item is **not performed**. It is critical, so it is also in the yellow bar, and it is marked **Check it yourself**.
 
-![The video moved to 2:12 after clicking the Seen 2:11–2:25 evidence time](img/09-evidence-seek.png)
+![The video moved to 2:12 after clicking the Seen 2:11–2:25 evidence time](docs/walkthrough/09-evidence-seek.png)
 
 **Jump to the evidence.** Clicking **Seen 2:11–2:25** moved the video to that moment, so you can watch where the needle goes yourself.
 
-![What was said: the transcript with times, every line labelled Learner](img/10-transcript.png)
+![What was said: the transcript with times, every line labelled Learner](docs/walkthrough/10-transcript.png)
 
 **What was said** is the transcript with times; click a time to play from there. When the AI can tell who spoke, a line starts with **Learner** (the person being checked) or **Someone else**. All the sample's speech is the instructor's.
 
@@ -163,7 +163,7 @@ The picture at the top of this page is the finished check. The counts across its
 
 Under **Feedback**, press **Draft feedback with AI**. Within a few seconds it writes a short summary and a tip for each item that was missed or only partly done. **Copy** puts it on the clipboard; **Draft again** writes a new version.
 
-![Feedback drafted by the AI: a summary, then a tip for each missed item, starting with the sharps bin](img/11-feedback-draft.png)
+![Feedback drafted by the AI: a summary, then a tip for each missed item, starting with the sharps bin](docs/walkthrough/11-feedback-draft.png)
 
 Read the draft against the video before you use it. It says the gloves were not put on. The clip starts with the gloves already on: the instructor says "as you can see I've already donned my BSI", meaning the gloves. So the AI is right that nobody is seen putting gloves on, but whether that counts is your call. The evidence times are there so you can make it.
 
@@ -171,13 +171,13 @@ Read the draft against the video before you use it. It says the gloves were not 
 
 Every checklist you upload becomes a **skill**. Check more videos against it without reading it again from the **Saved skill** tab of **Check a video**. A skill's page lists each item with what the AI looks or listens for, which item must come after which, and anything set aside. **Delete** removes it.
 
-![The Skills page with one skill: Peripheral IV Cannulation (Arm Trainer), 16 items](img/12-skills.png)
+![The Skills page with one skill: Peripheral IV Cannulation (Arm Trainer), 16 items](docs/walkthrough/12-skills.png)
 
-![The IV cannulation skill page: the item set aside, then each item with Say it or Do it and what the AI listens or looks for](img/13-skill-detail.png)
+![The IV cannulation skill page: the item set aside, then each item with Say it or Do it and what the AI listens or looks for](docs/walkthrough/13-skill-detail.png)
 
 The skill's page.
 
-![The home page listing the finished check under Recent checks and the skill under Skills](img/14-home-recent.png)
+![The home page listing the finished check under Recent checks and the skill under Skills](docs/walkthrough/14-home-recent.png)
 
 The home page lists the check under **Recent checks**.
 
@@ -313,4 +313,4 @@ Everything stays in `data/` at the repository root, which is gitignored.
 
 Delete a check or a skill in the web app. To start again from nothing, stop the service and delete `data/`. Only what a model has to see (the video's frames and audio, and the checklist) goes to the model provider; faces are not blurred.
 
-This page follows `docs/WALKTHROUGH.md` in the skill-video-assessment repository. The video frames come from "Venipuncture & Intravenous Therapy Demo" by the Navy Medicine Training Support Center (U.S. Navy, 2019), a public-domain work on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Venipuncture_%26_Intravenous_Therapy_Demo.webm). AI results are a guide, not a grade.
+This page follows `docs/WALKTHROUGH.md` in this repository. The video frames come from "Venipuncture & Intravenous Therapy Demo" by the Navy Medicine Training Support Center (U.S. Navy, 2019), a public-domain work on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Venipuncture_%26_Intravenous_Therapy_Demo.webm). AI results are a guide, not a grade.
